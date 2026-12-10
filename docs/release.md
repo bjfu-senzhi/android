@@ -1,6 +1,8 @@
 # 自动构建与发布 APK（CI/CD）
 
 推送到 `main` 分支后，GitHub Actions 会自动：升版本号 → 用正式签名打包 → 上传 Artifact → 创建 `v<版本号>` 标签和 GitHub Release，并把 APK 挂到 Release 里。
+> **当前状态（2026-12-10）**：本仓库已配置完成 —— 4 个签名 Secrets 已写入，`v0.1.3`、`v0.1.4` 已通过流水线自动发布并验签成功。本地签名文件为仓库根目录 `release.jks`，口令与别名记录在同目录 `keystore.properties`（两者均被 git 忽略），**请立即把这两个文件备份到密码管理器/私密存储**：GitHub Secrets 只能写入不能读回，keystore 一旦丢失将无法再覆盖升级已安装的应用。
+
 
 ## 1. 版本号规则
 
