@@ -1,0 +1,11 @@
+# Add project specific R8 rules here.
+# AGP will combine all keep rule files in src/main/keepRules to pass to R8
+#
+# For more details, see
+#   https://d.android.com/r/tools/r8/keep-rules
+
+# Keep @JavascriptInterface methods exposed to WebView
+-keepattributes JavascriptInterface
+-keepclassmembers class edu.bjfu.senzhi.android.bridge.SenzhiAndroidBridge {
+    @android.webkit.JavascriptInterface <methods>;
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path
+        name="camera_uploads"
+        path="camera/" />
+    <external-cache-path
+        name="external_camera_uploads"
+        path="camera/" />
+</paths>
