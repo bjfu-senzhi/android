@@ -10,3 +10,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+# 签名相关（私密文件，绝不能提交）
+/keystore.properties
+*.jks
+*.keystore

@@ -45,3 +45,13 @@
 ```
 
 构建产物位于 `app/build/outputs/apk/debug/app-debug.apk`。在 Debug 包下已自动开启 `WebView.setWebContentsDebuggingEnabled(true)`，可通过电脑 Chrome 访问 `chrome://inspect` 实时调试页面 DOM 与网络请求。
+
+## 4. 自动构建与发布 APK（CI/CD）
+
+推送到 GitHub `main` 分支后，GitHub Actions 会自动完成 **版本号递增 → 正式签名打包 → 创建 `v<版本号>` Release 并附上 APK**。
+
+- 版本号自动来自 git：`versionCode = git rev-list --count HEAD`，`versionName = 0.1.<versionCode>`（也可用环境变量 `VERSION_CODE` / `VERSION_NAME` 覆盖）；
+- 签名凭据通过仓库 Secrets 注入（`KEYSTORE_BASE64`、`KEYSTORE_PASSWORD`、`KEY_ALIAS`、`KEY_PASSWORD`），本地则读取根目录 `keystore.properties`；
+- 工作流文件：`.github/workflows/android-release.yml`；每一次构建同时上传 Artifact，便于回溯。
+
+首次配置（生成 keystore、转 base64、添加 Secrets、本地打正式包的完整步骤与排错）见 [docs/release.md](docs/release.md)。
