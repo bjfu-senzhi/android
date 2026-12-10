@@ -12,9 +12,14 @@ object ServerConfig {
     private const val PREFS_NAME = "senzhi_webview_prefs"
     private const val KEY_BASE_URL = "mobile_web_url"
 
-    const val DEFAULT_MOBILE_URL = "http://10.0.2.2:5173/#/m"
+    const val DEFAULT_MOBILE_URL = "http://81.70.16.110:8080/#/m"
 
     val PRESETS: List<ServerPreset> = listOf(
+        ServerPreset(
+            label = "云端演示服 (81.70.16.110:8080)",
+            description = "默认开箱即用，手机/模拟器均可直接访问公网部署版",
+            url = "http://81.70.16.110:8080/#/m"
+        ),
         ServerPreset(
             label = "模拟器 · Vite 开发服 (5173)",
             description = "电脑运行 npm run dev -- --host 时使用",
@@ -27,7 +32,7 @@ object ServerConfig {
         ),
         ServerPreset(
             label = "模拟器 · 本地 Tomcat (8080)",
-            description = "前后端打包合入 Tomcat 8080 时使用",
+            description = "前后端打包合入本地 Tomcat 8080 时使用",
             url = "http://10.0.2.2:8080/#/m"
         ),
         ServerPreset(

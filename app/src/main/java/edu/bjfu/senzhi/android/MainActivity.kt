@@ -345,7 +345,7 @@ class MainActivity : ComponentActivity() {
             builtInZoomControls = false
             displayZoomControls = false
             mixedContentMode = WebSettings.MIXED_CONTENT_COMPATIBILITY_MODE
-            userAgentString = "$userAgentString SenzhiAndroidApp/0.1.0"
+            userAgentString = "$userAgentString SenzhiAndroidApp/0.1.1"
         }
 
         target.addJavascriptInterface(androidBridge, "AndroidBridge")
